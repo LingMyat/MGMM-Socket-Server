@@ -64,7 +64,7 @@ io.on('connection', (socket) => {
         // Send room users to the joining user directly
         setTimeout(() => {
           socket.emit('userJoined', chatRooms[roomId]);
-        }, 100);
+        }, 700);
 
         // Broadcast to others that someone joined
         socket.broadcast.to(roomId).emit('userJoined', chatRooms[roomId]);
