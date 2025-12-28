@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 
 const app = express();
@@ -12,8 +14,10 @@ const Redis = require('ioredis');
 
 // Create a separate Redis connection for pub/sub (required by Redis)
 const redis = new Redis({
-    host: '127.0.0.1',
-    port: 6379,
+  host: process.env.REDIS_HOST,
+  port: parseInt(process.env.REDIS_PORT),
+  username: process.env.REDIS_USERNAME,
+  password: process.env.REDIS_PASSWORD
 });
 
 let chatRooms = {};
