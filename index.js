@@ -33,10 +33,12 @@ redis.on('message', (channel, message) => {
 
         const users = chatRooms[data.room_id];
 
-        const receiverExists = users.find(u => u.userId == data.receiver_id);
+        if(users) {
+            const receiverExists = users.find(u => u.userId == data.receiver_id);
 
-        if (receiverExists) {
-            data.is_read = true;
+            if (receiverExists) {
+                data.is_read = true;
+            }
         }
 
         if (data.sent_by === 'member') {
@@ -52,9 +54,10 @@ redis.on('message', (channel, message) => {
 });
 
 io.on('connection', (socket) => {
-    // console.log('Someone is connect');
+    console.log('Someone is connect');
 
     socket.on('joinRoom', ({ roomId, userId }) => {
+        console.log(roomId);
         socket.join(roomId);
 
         if (chatRooms[roomId]) {
